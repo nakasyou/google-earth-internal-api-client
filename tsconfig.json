@@ -10,5 +10,5 @@
     "types": ["bun"],
     "esModuleInterop": true
   },
-  "include": ["src", "test", "examples", "vite.config.ts", "scripts"]
+  "include": ["src", "examples", "vite.config.ts", "scripts"]
 }

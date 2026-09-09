@@ -1,20 +1,19 @@
-# earth-pro-sdk
+# @nakasyou/google-earth-internal-api-client
 
 An unofficial TypeScript SDK for Google Earth RockTree geometry and Earth place search. Runs on Node.js 22+ and Bun. No account, API key, cookie, or login token was used in the recorded live verification.
 
-## Install locally
-
-This package has not been published to npm. From an application:
+## Install
 
 ```sh
-bun add /home/nakasyou/Projects/google-earth/sdk
-# Or install the supplied earth-pro-sdk-0.1.0.tgz archive.
+npm install @nakasyou/google-earth-internal-api-client
+# or
+bun add @nakasyou/google-earth-internal-api-client
 ```
 
 ## Search, meshes, and building labels
 
 ```ts
-import { EarthClient, transformPositions, toObj } from 'earth-pro-sdk'
+import { EarthClient, transformPositions, toObj } from '@nakasyou/google-earth-internal-api-client'
 
 const earth = new EarthClient({ language: 'ja' })
 const search = await earth.search('東京タワー')
@@ -109,6 +108,9 @@ The local Google Earth Pro 7.3.7.1327-r0 binaries were analyzed in Ghidra 12.0.4
 
 RockTree wire-field numbers and packed-data formats were cross-checked against [retroplasma's protocol research](https://github.com/retroplasma/earth-reverse-engineering), in particular its [protocol definitions](https://github.com/retroplasma/earth-reverse-engineering/blob/master/proto/rocktree.proto) and decoder description. This SDK contains its own typed implementation rather than the repository's embedded/minified client runtime.
 
-## Optional future publishing
+## Publishing
 
-Nothing has been published or pushed. The manual `.github/workflows/publish.yml` workflow increments an **existing** npm release. Before using it, set `package.json.repository` to the actual canonical public GitHub repository, and configure that exact GitHub owner, repository and workflow filename `publish.yml` as the npm trusted publisher, allowing `npm publish`. No repository has been invented for this local project; the workflow explicitly refuses to proceed without the matching repository metadata. It uses Node 24, npm 11.5.1, OIDC, and creates/pushes a release tag and GitHub Release only after npm publication succeeds. Initial package publication must be arranged separately.
+The public repository is [nakasyou/google-earth-internal-api-client](https://github.com/nakasyou/google-earth-internal-api-client).
+Run the manual `publish.yml` GitHub Actions workflow with `major`, `minor`, or `patch` to release from the latest npm version. Configure the npm trusted publisher for GitHub owner `nakasyou`, repository `google-earth-internal-api-client`, and workflow `publish.yml`, with direct `npm publish` allowed. It uses GitHub-hosted runners and OIDC; no npm publishing token is stored in the repository. The release commit, tag and GitHub Release are pushed only after npm publication succeeds.
+
+Tests live alongside the source in `src/*.test.ts`. Run `bun run test` for deterministic offline tests.

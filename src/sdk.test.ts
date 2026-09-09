@@ -8,10 +8,10 @@ import {
   toObj,
   transformPositions,
   triangleStripToTriangles,
-} from '../src'
-import { horizontalOctants, insideBounds } from '../src/geo'
-import { Message } from '../src/wire'
-import { parseSearch } from '../src/search'
+} from './index'
+import { horizontalOctants, insideBounds } from './geo'
+import { Message } from './wire'
+import { parseSearch } from './search'
 
 function concat(...bytes: Uint8Array[]): Uint8Array {
   const out = new Uint8Array(bytes.reduce((n, b) => n + b.length, 0))

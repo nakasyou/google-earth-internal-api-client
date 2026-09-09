@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "earth-pro-sdk",
+      "name": "@nakasyou/google-earth-internal-api-client",
       "dependencies": {
         "fast-xml-parser": "^5.11.1",
       },

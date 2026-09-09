@@ -2,6 +2,14 @@
   "name": "@nakasyou/google-earth-internal-api-client",
   "version": "0.1.0",
   "description": "Typed client for Google Earth RockTree meshes and Earth place search",
+  "homepage": "https://github.com/nakasyou/google-earth-internal-api-client#readme",
+  "bugs": {
+    "url": "https://github.com/nakasyou/google-earth-internal-api-client/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nakasyou/google-earth-internal-api-client.git"
+  },
   "files": [
     "dist",
     "README.md"
@@ -16,11 +24,14 @@
       "import": "./dist/index.mjs"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vp pack",
     "check": "vp check && tsc --noEmit",
     "format": "vp fmt . --write",
-    "test": "bun test test",
+    "test": "bun test src",
     "test:live": "bun run examples/verify-live.ts",
     "prepublishOnly": "bun run check && bun run test && bun run build"
   },
