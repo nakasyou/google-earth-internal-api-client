@@ -1,5 +1,5 @@
 {
-  "name": "earth-pro-sdk",
+  "name": "@nakasyou/google-earth-internal-api-client",
   "version": "0.1.0",
   "description": "Typed client for Google Earth RockTree meshes and Earth place search",
   "files": [
