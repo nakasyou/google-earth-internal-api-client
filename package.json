@@ -1,0 +1,38 @@
+{
+  "name": "earth-pro-sdk",
+  "version": "0.1.0",
+  "description": "Typed client for Google Earth RockTree meshes and Earth place search",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "vp pack",
+    "check": "vp check && tsc --noEmit",
+    "format": "vp fmt . --write",
+    "test": "bun test test",
+    "test:live": "bun run examples/verify-live.ts",
+    "prepublishOnly": "bun run check && bun run test && bun run build"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.11.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^7.0.2",
+    "vite-plus": "^0.3.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

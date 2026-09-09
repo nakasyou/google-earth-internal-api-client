@@ -1,0 +1,66 @@
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version increment from the latest npm release
+        required: true
+        type: choice
+        options: [major, minor, patch]
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - uses: oven-sh/setup-bun@v2
+      - run: npm install --global npm@11.5.1
+      - run: bun install --frozen-lockfile
+      - id: version
+        run: bun run scripts/release-version.ts
+        env:
+          BUMP: ${{ inputs.bump }}
+      - run: bun install
+      - run: bun run check && bun run test && bun run build
+      - name: Verify version is unused
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          PACKAGE_NAME=$(node -p 'require("./package.json").name')
+          npm view "$PACKAGE_NAME" versions --json > /tmp/npm-versions.json
+          node --input-type=module -e 'import fs from "node:fs"; const v=JSON.parse(fs.readFileSync("/tmp/npm-versions.json","utf8")); if ([v].flat().includes(process.env.VERSION)) throw new Error("Version already published")'
+          if git rev-parse --verify "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo 'Tag already exists'
+            exit 1
+          fi
+      - name: Prepare local release commit and tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add package.json bun.lock
+          git commit -m "Release $TAG"
+          git tag -a "$TAG" -m "Release $TAG"
+      - run: npm publish --access public
+      - name: Push and create GitHub release after publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git push origin "HEAD:$DEFAULT_BRANCH" "refs/tags/$TAG"
+          gh release create "$TAG" --verify-tag --generate-notes
