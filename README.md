@@ -111,6 +111,6 @@ RockTree wire-field numbers and packed-data formats were cross-checked against [
 ## Publishing
 
 The public repository is [nakasyou/google-earth-internal-api-client](https://github.com/nakasyou/google-earth-internal-api-client).
-Run the manual `publish.yml` GitHub Actions workflow with `major`, `minor`, or `patch` to release from the latest npm version. Configure the npm trusted publisher for GitHub owner `nakasyou`, repository `google-earth-internal-api-client`, and workflow `publish.yml`, with direct `npm publish` allowed. It uses GitHub-hosted runners and OIDC; no npm publishing token is stored in the repository. The release commit, tag and GitHub Release are pushed only after npm publication succeeds.
+Run the manual `publish.yml` GitHub Actions workflow with `major`, `minor`, or `patch` to release from the latest npm version. The npm trusted publisher is configured for GitHub owner `nakasyou`, repository `google-earth-internal-api-client`, and workflow `publish.yml`, with direct `npm publish` allowed. It uses GitHub-hosted runners and OIDC; no npm publishing token is stored in the repository. The release commit, tag and GitHub Release are pushed only after npm publication succeeds.
 
 Tests live alongside the source in `src/*.test.ts`. Run `bun run test` for deterministic offline tests.
