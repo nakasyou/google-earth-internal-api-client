@@ -45,16 +45,14 @@ function floats(values: number[], size: 4 | 8): Uint8Array {
 }
 const matrix = [2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 4, 0, 10, 20, 30, 1]
 const key = (path: string) => concat(str(1, path), num(2, 1014))
-function fixtureMesh(indices = Uint8Array.from([4, 0, 0, 0, 0])) {
+function fixtureMesh(
+  indices = Uint8Array.from([4, 0, 0, 0, 0]),
+  layerData = Uint8Array.from([8, 4, 0, 0, 0, 0, 0, 0, 0]),
+) {
   // Four local vertices: (0,0,0), (1,0,0), (0,1,0), (1,1,0).
   const positions = Uint8Array.from([0, 1, 255, 1, 0, 0, 1, 0, 0, 0, 0, 0])
   const uv = Uint8Array.from([255, 0, 255, 0, 0, 255, 1, 255, 0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-  const mesh = concat(
-    data(1, positions),
-    data(3, indices),
-    data(7, uv),
-    data(8, Uint8Array.from([8, 4, 0, 0, 0, 0, 0, 0, 0])),
-  )
+  const mesh = concat(data(1, positions), data(3, indices), data(7, uv), data(8, layerData))
   return concat(data(1, floats(matrix, 8)), data(2, mesh), num(3, 7), data(4, key('315')))
 }
 function pathFlags(path: string, flags = 0) {
@@ -88,6 +86,20 @@ describe('binary decoder', () => {
     expect(m.uv![1]).toBeCloseTo(1 - 0.5 / 256)
     expect([...m.layerBounds]).toEqual([0, 4, 4, 4, 4, 4, 4, 4, 4, 4])
     expect(tile.copyrightIds).toEqual([7])
+  })
+  test('decodes truncated layer/octant counts not padded to a multiple of 8', () => {
+    const partial = decodeMeshTile(
+      fixtureMesh(undefined, Uint8Array.from([3, 1, 0, 3])),
+      '315',
+      1014,
+    )
+    expect([...partial.meshes[0].layerBounds]).toEqual([0, 4, 4, 4, 4, 4, 4, 4, 4, 4])
+    const multiLayer = decodeMeshTile(
+      fixtureMesh(undefined, Uint8Array.from([10, 1, 0, 0, 0, 0, 0, 0, 0, 2, 1])),
+      '315',
+      1014,
+    )
+    expect([...multiLayer.meshes[0].layerBounds]).toEqual([0, 1, 4, 4, 4, 4, 4, 4, 4, 4])
   })
   test('handles subarray byte offsets correctly', () => {
     const fixture = fixtureMesh(),

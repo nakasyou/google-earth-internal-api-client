@@ -40,14 +40,14 @@ function layers(bytes: Uint8Array, stripLength: number): Uint32Array {
   }
   const r = new Reader(bytes),
     count = r.varint()
-  if (count > 72 || count % 8 !== 0) throw new ProtocolError('Invalid layer/octant group count')
+  if (count > 80) throw new ProtocolError('Invalid layer/octant group count')
   let total = 0
   for (let i = 0; i < count; i++) {
     if (i % 8 === 0) bounds[i / 8] = total
     total += r.varint()
     if (total > stripLength) throw new ProtocolError('Layer range exceeds index stream')
   }
-  bounds.fill(total, count / 8)
+  bounds.fill(total, Math.ceil(count / 8))
   if (r.remaining || total !== stripLength)
     throw new ProtocolError('Layer ranges do not cover the index stream')
   return bounds
