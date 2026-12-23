@@ -10,6 +10,39 @@ npm install @nakasyou/google-earth-internal-api-client
 bun add @nakasyou/google-earth-internal-api-client
 ```
 
+## CLI
+
+Run without installing using `npx` or `bunx`, or install globally to use `google-earth`:
+
+```sh
+# Download a 3D model (self-contained binary glTF 2.0 with embedded JPEG textures)
+npx @nakasyou/google-earth-internal-api-client download "東京タワー" --lang ja -o tokyo-tower.glb
+
+# Download as Wavefront OBJ + MTL + JPEG textures
+npx @nakasyou/google-earth-internal-api-client download "Eiffel Tower" -f obj -o ./eiffel
+
+# Download by coordinates or specific RockTree octant path
+google-earth dl --lat 35.6586 --lng 139.7454 --level 18 --coords yup -o tower.glb
+google-earth dl --path 305204105232512000 -o tile.glb
+
+# Search places, query building labels, and inspect RockTree metadata
+google-earth search "東京タワー" --lang ja
+google-earth labels "東京タワー" --bounds 35.65,139.73,35.67,139.76 --json
+google-earth planetoid
+google-earth nodes "東京タワー" --level 18
+google-earth node 305204105232512000
+google-earth bulk ""
+```
+
+Supported coordinate systems for `download --coords`:
+
+- `yup` (default): Right-handed local East (+X), Up (+Y), South (+Z) — upright in glTF viewers, Three.js, and Blender.
+- `enu`: Local East (+X), North (+Y), Up (+Z).
+- `ecef-centered`: Earth-centred metres translated to the first tile's origin.
+- `ecef`: Raw Earth-centred XYZ metres.
+
+Pass `--help` for all commands and options, and `--json` for machine-readable output.
+
 ## Search, meshes, and building labels
 
 ```ts
@@ -54,7 +87,7 @@ const labels = await earth.getBuildingLabels({
 | `getBuildingLabels({query, bounds?, ...searchOptions})`          | Place label anchors for a building query                                             |
 | `clearCache()`                                                   | Drop cached raw successful responses                                                 |
 
-Exported helpers: `decodeMeshTile`, `transformPositions`, `triangleStripToTriangles`, `toObj`.
+Exported helpers: `decodeMeshTile`, `transformPositions`, `transformTilePositions`, `triangleStripToTriangles`, `toObj`, `toObjBundle`, `toGlb`.
 
 ### Geometry
 

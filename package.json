@@ -10,6 +10,10 @@
     "type": "git",
     "url": "git+https://github.com/nakasyou/google-earth-internal-api-client.git"
   },
+  "bin": {
+    "google-earth": "./dist/bin.mjs",
+    "google-earth-internal-api-client": "./dist/bin.mjs"
+  },
   "files": [
     "dist",
     "README.md"
